@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "name": "Thiago Rocha",
+    "title": "Thiago Rocha · Full Stack Developer",
+    "description": "Full stack developer with four years of experience building web applications for sales and operations teams. Available for remote opportunities.",
+    "aboutTitle": "About",
+    "aboutDescription": "Four years at Lavive building internal tools for orders, integrations, and administration, plus the personal project MeetAI.",
+    "projectsTitle": "Projects",
+    "projectsDescription": "MeetAI, a personal TypeScript application for video meetings with AI agents and subscription billing in sandbox mode.",
+    "meetaiTitle": "MeetAI",
+    "meetaiDescription": "Personal project for video meetings with custom AI agents, transcription summaries, and Polar billing in sandbox mode.",
+    "contactTitle": "Contact",
+    "contactDescription": "Contact Thiago Rocha about remote full stack opportunities."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "contact": "Contact",
+    "resume": "Resume",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuTitle": "Menu",
+    "skip": "Skip to content",
+    "switchLanguage": "Switch language to {language}",
+    "english": "English",
+    "portuguese": "Portuguese",
+    "themeLight": "Switch to light mode",
+    "themeDark": "Switch to dark mode",
+    "monogram": "Thiago Rocha, home",
+    "mainNav": "Primary",
+    "mobileNav": "Mobile"
+  },
+  "social": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Email"
+  },
+  "hero": {
+    "available": "Available for remote opportunities",
+    "title": "Hi, I'm Thiago Rocha.",
+    "role": "Full Stack Developer.",
+    "description": "I build web applications that simplify complex workflows, connect services, and turn business needs into useful products. My main tools are TypeScript, React, and Next.js.",
+    "based": "Based in Brazil",
+    "timezone": "UTC-3",
+    "years": "4 years of professional experience",
+    "viewWork": "View my work",
+    "downloadResume": "Download resume"
+  },
+  "editor": {
+    "tablist": "Editor files",
+    "status": "availableForWork"
+  },
+  "work": {
+    "label": "Selected work",
+    "kicker": "Personal project",
+    "title": "MeetAI is a video meeting app with custom AI agents and subscription billing.",
+    "body": "I built the billing flow in Polar's sandbox, server-side free-plan limits, the live voice connection, and the background job that writes the meeting summary.",
+    "link": "Read the project",
+    "visit": "Open MeetAI"
+  },
+  "experience": {
+    "label": "Experience",
+    "title": "Four years building tools for sales and operations.",
+    "roles": [
+      {
+        "company": "Lavive",
+        "title": "Web Developer",
+        "period": "Oct 2022 – Aug 2026",
+        "points": [
+          "Built the front end for importing orders from Ploomes into GVM: the login page, the order table, and an order details modal with an import button. My leader built the integration API. Sales staff could review an order and start the import instead of typing it in by hand.",
+          "Created a customer integration log that showed whether each registration or update succeeded and explained failures GVM did not display.",
+          "Contributed to LIS, an internal dashboard that brought together order data, embedded Power BI reports, and user administration through the Keycloak API.",
+          "Used AI tools to investigate high resource usage on the server hosting LIS. Reviewed logs and running services, identified an unauthorized cryptocurrency miner, and helped remove it."
+        ]
+      }
+    ]
+  },
+  "aboutPreview": {
+    "label": "About",
+    "title": "I connect a business need to a feature someone can use.",
+    "body": "At Lavive I worked on order import, integration logs, and an internal dashboard. I am looking for a remote full stack role where I can own features and keep learning from other engineers.",
+    "link": "More about me"
+  },
+  "contactCta": {
+    "label": "Contact",
+    "title": "If you are hiring for a remote role, write to me.",
+    "body": "Email is the direct path. The form sends a message to the same address when Resend is configured.",
+    "link": "Go to contact"
+  },
+  "footer": {
+    "role": "Full Stack Developer",
+    "location": "Ibitinga, SP, Brazil"
+  },
+  "projects": {
+    "label": "Projects",
+    "title": "What I can show in public.",
+    "body": "The systems I built at Lavive were internal, so they stay in Experience. MeetAI is the project I can walk through here.",
+    "link": "Open the case study",
+    "visit": "Open MeetAI"
+  },
+  "meetai": {
+    "back": "All projects",
+    "kicker": "Personal project",
+    "title": "MeetAI",
+    "lede": "A TypeScript application for video meetings with custom AI agents, transcription, and subscription billing. Billing runs in Polar's sandbox.",
+    "visit": "Open MeetAI",
+    "stackLabel": "Stack",
+    "builtLabel": "What I built",
+    "flowLabel": "How a meeting moves through the system",
+    "points": [
+      "Built the subscription flow with Better Auth and Polar in sandbox mode. Free users go to checkout. Existing subscribers use the customer portal to manage or change plans.",
+      "Enforced the free plan on the server: three meetings and one AI agent, with tRPC checks against Polar subscription data and usage counts in PostgreSQL.",
+      "Connected Stream Video to OpenAI Realtime so people can speak with custom AI agents during a call.",
+      "Used signed webhooks to start an Inngest job that matches speakers to transcript entries, generates a summary with OpenAI, and saves it to PostgreSQL.",
+      "Built reusable forms for creating and editing meetings and agents. They open in a dialog on desktop and a touch-friendly drawer on mobile."
+    ],
+    "steps": [
+      {
+        "title": "Agent and meeting",
+        "body": "An agent stores a name and custom instructions. A meeting is tied to that agent before the call starts."
+      },
+      {
+        "title": "Live voice",
+        "body": "Stream Video connects to OpenAI Realtime, so the person can talk with the agent during the call."
+      },
+      {
+        "title": "Signed webhook",
+        "body": "When the call produces a transcript, a signed webhook starts an Inngest background job."
+      },
+      {
+        "title": "Summary",
+        "body": "The job matches speakers to transcript entries, asks OpenAI for a summary, and saves it in PostgreSQL."
+      },
+      {
+        "title": "Free plan",
+        "body": "tRPC checks Polar subscription data and PostgreSQL usage before allowing more than one agent or three meetings."
+      }
+    ]
+  },
+  "about": {
+    "label": "About",
+    "title": "Full stack developer, four years at Lavive.",
+    "paragraphs": [
+      "I am a full stack developer with four years of experience at Lavive, in Ibitinga, São Paulo. I like understanding a business need and turning it into a feature people can actually use. I am looking for an international remote role where I can own features and keep learning from other engineers.",
+      "One place that work came together was LIS, an internal dashboard. It brought order data, a customer integration log, consulting data retrieved through APIs, embedded Power BI reports, and user administration into one place. Authentication and user management went through Keycloak and its API.",
+      "Another workflow was importing orders from Ploomes into GVM, the system used to manage customers and orders. Sales staff had been entering each order by hand. My leader built the integration API. I built the front end: the login page, the order table, and an order details modal with an import button. People could review an order and start the import, which cut down the repetitive typing.",
+      "GVM did not show clearly whether a customer registration or update had worked. I added a log that showed the operation, whether it succeeded, and the reason for a failure.",
+      "A different kind of problem showed up on the Hetzner server that hosted LIS. Resource usage was high. My leader first suspected a JavaScript library I was using. I asked to look at the server, its logs, and the running services, with AI tools helping me read what I found. A service was using more than 90 percent of the server. It was an unauthorized cryptocurrency miner. I worked through removing it and asked my leader to change the server credentials."
+    ],
+    "skillsLabel": "Technical skills",
+    "skills": [
+      {
+        "label": "Languages",
+        "value": "TypeScript, JavaScript, PHP, SQL"
+      },
+      {
+        "label": "Front end",
+        "value": "React, Next.js, Tailwind CSS, TanStack Query"
+      },
+      {
+        "label": "Back end and data",
+        "value": "tRPC, PostgreSQL, Drizzle ORM, Inngest, webhooks"
+      },
+      {
+        "label": "Integrations",
+        "value": "Better Auth, Keycloak, Polar, Stream Video, OpenAI"
+      }
+    ],
+    "educationLabel": "Education and training",
+    "educationTitle": "Web Development",
+    "educationPlace": "Alura, Udemy and independent study",
+    "educationPeriod": "Jan 2021 – Sep 2022",
+    "educationDetail": "Coursework and projects in React, Next.js, API integration, server-side rendering and responsive design.",
+    "portraitAlt": "Portrait of Thiago Rocha",
+    "languagesLabel": "Spoken languages",
+    "languages": "Portuguese (native) · English (beginner)"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Write to me about a remote role.",
+    "body": "I read messages sent to this address. The form uses the same inbox when the email service is configured.",
+    "name": "Name",
+    "email": "Email",
+    "company": "Company",
+    "companyHint": "Optional",
+    "message": "Message",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Message sent. I will reply by email.",
+    "unavailable": "The form is not configured yet. Email me directly.",
+    "failed": "The message could not be sent. Email me directly.",
+    "invalid": "Check the fields and try again.",
+    "errors": {
+      "name": "Enter your name.",
+      "email": "Enter a valid email.",
+      "company": "Company name is too long.",
+      "message": "Write at least a short message.",
+      "messageLong": "Keep the message under 2000 characters."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "That path is not part of this site.",
+    "link": "Back home"
+  }
+}

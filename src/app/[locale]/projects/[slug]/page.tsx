@@ -1,0 +1,138 @@
+import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { Container, Eyebrow } from "@/components/section";
+import { buildMetadata } from "@/lib/metadata";
+import { resolveLocale } from "@/lib/locale";
+import { site } from "@/lib/site";
+
+const stack = [
+  "Next.js",
+  "TypeScript",
+  "PostgreSQL",
+  "Drizzle ORM",
+  "tRPC",
+  "Better Auth",
+  "Polar",
+  "Stream Video",
+  "OpenAI",
+  "Inngest",
+];
+
+type Step = { title: string; body: string };
+
+export function generateStaticParams() {
+  return [{ slug: "meetai" }];
+}
+
+export const instant = false;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { slug, ...localeParams } = await params;
+  const locale = await resolveLocale(Promise.resolve(localeParams));
+
+  if (slug !== "meetai") {
+    return {};
+  }
+
+  return buildMetadata(locale, "meetai", "/projects/meetai");
+}
+
+export default async function ProjectPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { slug, ...localeParams } = await params;
+  await resolveLocale(Promise.resolve(localeParams));
+
+  if (slug !== "meetai") {
+    notFound();
+  }
+
+  const t = await getTranslations("meetai");
+  const points = t.raw("points") as string[];
+  const steps = t.raw("steps") as Step[];
+
+  return (
+    <Container className="py-20 md:py-28">
+      <Link
+        href="/projects"
+        className="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+      >
+        {t("back")}
+      </Link>
+      <Eyebrow>{t("kicker")}</Eyebrow>
+      <h1 className="mt-4 text-4xl font-medium tracking-tight sm:text-6xl">
+        {t("title")}
+      </h1>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        {t("lede")}
+      </p>
+      <a
+        href={site.links.meetai}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-8 inline-flex flex-col gap-1 text-sm text-brand transition-colors hover:text-brand-hover"
+      >
+        {t("visit")}
+        <span className="font-mono text-xs text-muted-foreground">
+          {new URL(site.links.meetai).host}
+        </span>
+      </a>
+
+      <div className="mt-12">
+        <p className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
+          {t("stackLabel")}
+        </p>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {stack.map((item) => (
+            <li
+              key={item}
+              className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs text-foreground"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <section className="mt-16 border-t border-border pt-10">
+        <h2 className="text-2xl font-medium tracking-tight">{t("builtLabel")}</h2>
+        <ul className="mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
+          {points.map((point) => (
+            <li key={point} className="border-l border-border pl-4">
+              {point}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-16 border-t border-border pt-10">
+        <h2 className="text-2xl font-medium tracking-tight">{t("flowLabel")}</h2>
+        <ol className="mt-8 max-w-3xl">
+          {steps.map((step, index) => (
+            <li
+              key={step.title}
+              className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-border py-6"
+            >
+              <span className="font-mono text-xs text-brand">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="font-medium">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {step.body}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </Container>
+  );
+}

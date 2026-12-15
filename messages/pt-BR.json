@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "name": "Thiago Rocha",
+    "title": "Thiago Rocha · Desenvolvedor Full Stack",
+    "description": "Desenvolvedor full stack com quatro anos de experiência em aplicações web para equipes de vendas e operações. Disponível para oportunidades remotas.",
+    "aboutTitle": "Sobre",
+    "aboutDescription": "Quatro anos na Lavive em ferramentas internas de pedidos, integrações e administração, além do projeto pessoal MeetAI.",
+    "projectsTitle": "Projetos",
+    "projectsDescription": "MeetAI, uma aplicação pessoal em TypeScript para reuniões por vídeo com agentes de IA e cobrança por assinatura em ambiente de testes.",
+    "meetaiTitle": "MeetAI",
+    "meetaiDescription": "Projeto pessoal de reuniões por vídeo com agentes de IA, resumo de transcrição e cobrança Polar em ambiente de testes.",
+    "contactTitle": "Contato",
+    "contactDescription": "Fale com Thiago Rocha sobre oportunidades remotas de desenvolvimento full stack."
+  },
+  "nav": {
+    "home": "Início",
+    "about": "Sobre",
+    "experience": "Experiência",
+    "projects": "Projetos",
+    "contact": "Contato",
+    "resume": "Currículo",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "menuTitle": "Menu",
+    "skip": "Ir para o conteúdo",
+    "switchLanguage": "Mudar idioma para {language}",
+    "english": "inglês",
+    "portuguese": "português",
+    "themeLight": "Mudar para o tema claro",
+    "themeDark": "Mudar para o tema escuro",
+    "monogram": "Thiago Rocha, início",
+    "mainNav": "Principal",
+    "mobileNav": "Menu móvel"
+  },
+  "social": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "E-mail"
+  },
+  "hero": {
+    "available": "Disponível para oportunidades remotas",
+    "title": "Olá, eu sou Thiago Rocha.",
+    "role": "Desenvolvedor Full Stack.",
+    "description": "Construo aplicações web que simplificam fluxos complexos, conectam serviços e transformam necessidades de negócio em produtos úteis. Minhas principais ferramentas são TypeScript, React e Next.js.",
+    "based": "No Brasil",
+    "timezone": "UTC-3",
+    "years": "4 anos de experiência profissional",
+    "viewWork": "Ver meu trabalho",
+    "downloadResume": "Baixar currículo"
+  },
+  "editor": {
+    "tablist": "Arquivos do editor",
+    "status": "availableForWork"
+  },
+  "work": {
+    "label": "Trabalho selecionado",
+    "kicker": "Projeto pessoal",
+    "title": "O MeetAI é uma aplicação de reuniões por vídeo com agentes de IA e cobrança por assinatura.",
+    "body": "Implementei o fluxo de cobrança no sandbox da Polar, os limites do plano gratuito no servidor, a conexão de voz ao vivo e a tarefa em segundo plano que grava o resumo da reunião.",
+    "link": "Ler o projeto",
+    "visit": "Abrir o MeetAI"
+  },
+  "experience": {
+    "label": "Experiência",
+    "title": "Quatro anos construindo ferramentas para vendas e operações.",
+    "roles": [
+      {
+        "company": "Lavive",
+        "title": "Desenvolvedor Web",
+        "period": "out. 2022 – ago. 2026",
+        "points": [
+          "Desenvolvi a interface de importação de pedidos do Ploomes para o GVM: a página de login, a tabela de pedidos e um modal de detalhes com o botão de importar. Meu líder construiu a API de integração. A equipe de vendas passou a conferir o pedido e iniciar a importação, em vez de digitar tudo à mão.",
+          "Criei um log de integração de clientes que mostrava se cada cadastro ou atualização tinha dado certo e explicava falhas que o GVM não exibia.",
+          "Contribuí para o LIS, painel interno que reunia dados de pedidos, relatórios do Power BI e a gestão de usuários pela API do Keycloak.",
+          "Usei ferramentas de IA para investigar o alto consumo de recursos no servidor do LIS. Analisei logs e serviços em execução, identifiquei um minerador de criptomoedas não autorizado e ajudei a removê-lo."
+        ]
+      }
+    ]
+  },
+  "aboutPreview": {
+    "label": "Sobre",
+    "title": "Ligo uma necessidade do negócio a uma função que alguém consegue usar.",
+    "body": "Na Lavive trabalhei com importação de pedidos, logs de integração e um painel interno. Procuro uma vaga remota de full stack em que eu possa assumir funcionalidades e continuar aprendendo com outros engenheiros.",
+    "link": "Mais sobre mim"
+  },
+  "contactCta": {
+    "label": "Contato",
+    "title": "Se você está contratando para uma vaga remota, escreva para mim.",
+    "body": "O e-mail é o caminho direto. O formulário envia a mensagem para o mesmo endereço quando o Resend está configurado.",
+    "link": "Ir para contato"
+  },
+  "footer": {
+    "role": "Desenvolvedor Full Stack",
+    "location": "Ibitinga, SP, Brasil"
+  },
+  "projects": {
+    "label": "Projetos",
+    "title": "O que posso mostrar em público.",
+    "body": "Os sistemas que construí na Lavive eram internos, então ficam na Experiência. O MeetAI é o projeto que consigo detalhar aqui.",
+    "link": "Abrir o estudo",
+    "visit": "Abrir o MeetAI"
+  },
+  "meetai": {
+    "back": "Todos os projetos",
+    "kicker": "Projeto pessoal",
+    "title": "MeetAI",
+    "lede": "Uma aplicação em TypeScript para reuniões por vídeo com agentes de IA personalizados, transcrição e cobrança por assinatura. A cobrança roda no sandbox da Polar.",
+    "visit": "Abrir o MeetAI",
+    "stackLabel": "Stack",
+    "builtLabel": "O que implementei",
+    "flowLabel": "Como uma reunião percorre o sistema",
+    "points": [
+      "Implementei o fluxo de assinaturas com Better Auth e Polar em ambiente de testes. Usuários do plano gratuito acessam o checkout. Assinantes usam o portal do cliente para gerenciar ou alterar o plano.",
+      "Limitei o plano gratuito no servidor a três reuniões e um agente de IA, com checagens tRPC sobre os dados de assinatura no Polar e o uso registrado no PostgreSQL.",
+      "Integrei o Stream Video à API Realtime da OpenAI para permitir conversas por voz com agentes personalizados durante a chamada.",
+      "Usei webhooks assinados para acionar uma tarefa no Inngest que identifica quem falou em cada trecho da transcrição, gera o resumo com a OpenAI e o salva no PostgreSQL.",
+      "Criei formulários reutilizáveis para cadastrar e editar reuniões e agentes. No computador eles abrem em uma janela de diálogo e, no celular, em um painel adaptado ao toque."
+    ],
+    "steps": [
+      {
+        "title": "Agente e reunião",
+        "body": "Um agente guarda o nome e as instruções. A reunião fica ligada a esse agente antes da chamada começar."
+      },
+      {
+        "title": "Voz ao vivo",
+        "body": "O Stream Video se conecta à API Realtime da OpenAI, e a pessoa conversa com o agente durante a chamada."
+      },
+      {
+        "title": "Webhook assinado",
+        "body": "Quando a chamada gera a transcrição, um webhook assinado inicia uma tarefa em segundo plano no Inngest."
+      },
+      {
+        "title": "Resumo",
+        "body": "A tarefa associa quem falou a cada trecho, pede o resumo à OpenAI e grava o resultado no PostgreSQL."
+      },
+      {
+        "title": "Plano gratuito",
+        "body": "O tRPC consulta a assinatura no Polar e o uso no PostgreSQL antes de permitir mais de um agente ou três reuniões."
+      }
+    ]
+  },
+  "about": {
+    "label": "Sobre",
+    "title": "Desenvolvedor full stack, quatro anos na Lavive.",
+    "paragraphs": [
+      "Sou desenvolvedor full stack e passei quatro anos na Lavive, em Ibitinga, São Paulo. Gosto de entender uma necessidade do negócio e transformá-la em uma função que as pessoas realmente usam. Procuro uma vaga remota internacional em que eu possa assumir funcionalidades e continuar aprendendo com outros engenheiros.",
+      "Um trabalho que reuniu isso foi o LIS, um painel interno. Ele concentrava dados de pedidos, o log de integração de clientes, dados de consultoria obtidos por APIs, relatórios do Power BI incorporados e a administração de usuários. Autenticação e gestão de usuários passavam pelo Keycloak e pela API dele.",
+      "Outro fluxo era a importação de pedidos do Ploomes para o GVM, o sistema usado para gerenciar clientes e pedidos. A equipe de vendas digitava cada pedido. Meu líder construiu a API de integração. Eu fiz o front-end: a página de login, a tabela de pedidos e um modal de detalhes com o botão de importar. A equipe conferia o pedido e iniciava a importação, em vez de redigitar tudo.",
+      "O GVM não deixava claro se um cadastro ou uma atualização de cliente tinha funcionado. Criei um log que mostrava a operação, se ela tinha dado certo e o motivo de uma falha.",
+      "Um problema diferente apareceu no servidor Hetzner que hospedava o LIS. O uso de recursos estava alto. Meu líder primeiro suspeitou de uma biblioteca JavaScript que eu usava. Pedi para investigar o servidor, os logs e os serviços em execução, com ferramentas de IA me ajudando a ler o que encontrava. Um serviço consumia mais de 90% do servidor. Era um minerador de criptomoedas não autorizado. Conduzi a remoção e pedi ao meu líder que trocasse as credenciais do servidor."
+    ],
+    "skillsLabel": "Competências técnicas",
+    "skills": [
+      {
+        "label": "Linguagens",
+        "value": "TypeScript, JavaScript, PHP, SQL"
+      },
+      {
+        "label": "Front-end",
+        "value": "React, Next.js, Tailwind CSS, TanStack Query"
+      },
+      {
+        "label": "Back-end e dados",
+        "value": "tRPC, PostgreSQL, Drizzle ORM, Inngest, webhooks"
+      },
+      {
+        "label": "Integrações",
+        "value": "Better Auth, Keycloak, Polar, Stream Video, OpenAI"
+      }
+    ],
+    "educationLabel": "Formação e aperfeiçoamento",
+    "educationTitle": "Desenvolvimento Web",
+    "educationPlace": "Alura, Udemy e estudos independentes",
+    "educationPeriod": "jan. 2021 – set. 2022",
+    "educationDetail": "Cursos e projetos em React, Next.js, integração com APIs, renderização no servidor e design responsivo.",
+    "portraitAlt": "Retrato de Thiago Rocha",
+    "languagesLabel": "Idiomas",
+    "languages": "Português (nativo) · Inglês (iniciante)"
+  },
+  "contact": {
+    "label": "Contato",
+    "title": "Escreva sobre uma vaga remota.",
+    "body": "Leio as mensagens enviadas para este endereço. O formulário usa a mesma caixa quando o serviço de e-mail está configurado.",
+    "name": "Nome",
+    "email": "E-mail",
+    "company": "Empresa",
+    "companyHint": "Opcional",
+    "message": "Mensagem",
+    "submit": "Enviar mensagem",
+    "sending": "Enviando…",
+    "success": "Mensagem enviada. Vou responder por e-mail.",
+    "unavailable": "O formulário ainda não está configurado. Escreva direto para o e-mail.",
+    "failed": "Não foi possível enviar a mensagem. Escreva direto para o e-mail.",
+    "invalid": "Confira os campos e tente de novo.",
+    "errors": {
+      "name": "Informe seu nome.",
+      "email": "Informe um e-mail válido.",
+      "company": "O nome da empresa está longo demais.",
+      "message": "Escreva pelo menos uma mensagem curta.",
+      "messageLong": "Mantenha a mensagem com até 2000 caracteres."
+    }
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "body": "Esse caminho não faz parte deste site.",
+    "link": "Voltar ao início"
+  }
+}
