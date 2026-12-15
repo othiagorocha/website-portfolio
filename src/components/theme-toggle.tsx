@@ -2,7 +2,9 @@
 
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
+import { easeOut } from "@/lib/motion";
 import { useTranslations } from "next-intl";
 import { cn } from "cn";
 
@@ -17,8 +19,10 @@ function useIsClient() {
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   const t = useTranslations("nav");
+  const reduce = useReducedMotion();
   const mounted = useIsClient();
   const dark = !mounted || resolvedTheme !== "light";
+  const icon = dark ? <Sun className="size-4" /> : <Moon className="size-4" />;
 
   return (
     <button
@@ -31,10 +35,21 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={() => setTheme(dark ? "light" : "dark")}
     >
       {mounted ? (
-        dark ? (
-          <Sun className="size-4" />
+        reduce ? (
+          icon
         ) : (
-          <Moon className="size-4" />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={dark ? "sun" : "moon"}
+              className="inline-flex"
+              initial={{ opacity: 0, rotate: -50, scale: 0.7 }}
+              animate={{ opacity: 1, rotate: 0, scale: 1 }}
+              exit={{ opacity: 0, rotate: 50, scale: 0.7 }}
+              transition={{ duration: 0.28, ease: easeOut }}
+            >
+              {icon}
+            </motion.span>
+          </AnimatePresence>
         )
       ) : (
         <span className="size-4" />

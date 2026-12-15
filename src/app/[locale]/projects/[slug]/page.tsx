@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
+import { Reveal } from "@/components/reveal";
 import { Container, Eyebrow } from "@/components/section";
 import { buildMetadata } from "@/lib/metadata";
 import { resolveLocale } from "@/lib/locale";
@@ -60,6 +61,7 @@ export default async function ProjectPage({
 
   return (
     <Container className="py-20 md:py-28">
+      <Reveal>
       <Link
         href="/projects"
         className="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
@@ -84,7 +86,9 @@ export default async function ProjectPage({
           {new URL(site.links.meetai).host}
         </span>
       </a>
+      </Reveal>
 
+      <Reveal>
       <div className="mt-12">
         <p className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
           {t("stackLabel")}
@@ -100,7 +104,9 @@ export default async function ProjectPage({
           ))}
         </ul>
       </div>
+      </Reveal>
 
+      <Reveal>
       <section className="mt-16 border-t border-border pt-10">
         <h2 className="text-2xl font-medium tracking-tight">{t("builtLabel")}</h2>
         <ul className="mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
@@ -111,13 +117,16 @@ export default async function ProjectPage({
           ))}
         </ul>
       </section>
+      </Reveal>
 
       <section className="mt-16 border-t border-border pt-10">
         <h2 className="text-2xl font-medium tracking-tight">{t("flowLabel")}</h2>
         <ol className="mt-8 max-w-3xl">
           {steps.map((step, index) => (
-            <li
+            <Reveal
               key={step.title}
+              as="li"
+              delay={index * 0.06}
               className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-border py-6"
             >
               <span className="font-mono text-xs text-brand">
@@ -129,7 +138,7 @@ export default async function ProjectPage({
                   {step.body}
                 </p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </section>

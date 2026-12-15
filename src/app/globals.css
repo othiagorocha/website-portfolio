@@ -167,6 +167,38 @@
     );
   background-size: auto, 72px 72px, 72px 72px;
   mask-image: radial-gradient(ellipse 85% 75% at 70% 15%, black, transparent 78%);
+  animation: hero-drift 32s linear infinite;
+}
+
+.pulse-dot {
+  animation: pulse-dot 2.6s ease-out infinite;
+}
+
+@keyframes hero-drift {
+  from {
+    background-position:
+      0 0,
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      0 0,
+      72px 72px,
+      0 72px;
+  }
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
 }
 
 ::selection {
@@ -176,5 +208,10 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-grid,
+  .pulse-dot {
+    animation: none;
   }
 }

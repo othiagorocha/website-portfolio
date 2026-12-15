@@ -1,5 +1,6 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { Portrait } from "@/components/portrait";
+import { Reveal } from "@/components/reveal";
 import { Container, Eyebrow } from "@/components/section";
 import { Button } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/metadata";
@@ -31,27 +32,25 @@ export default async function AboutPage({
   return (
     <Container className="py-20 md:py-28">
       <div className="grid items-start gap-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
-        <Image
-          src="/thiago-rocha.jpg"
-          alt={t("portraitAlt")}
-          width={900}
-          height={1125}
-          priority
-          className="aspect-[4/5] w-full max-w-64 rounded-xl border border-border object-cover object-[center_15%] lg:sticky lg:top-24"
-        />
+        <Portrait alt={t("portraitAlt")} />
         <div>
-          <Eyebrow>{t("label")}</Eyebrow>
-          <h1 className="mt-4 max-w-3xl text-4xl leading-tight font-medium tracking-tight text-balance sm:text-5xl">
-            {t("title")}
-          </h1>
+          <Reveal>
+            <Eyebrow>{t("label")}</Eyebrow>
+            <h1 className="mt-4 max-w-3xl text-4xl leading-tight font-medium tracking-tight text-balance sm:text-5xl">
+              {t("title")}
+            </h1>
+          </Reveal>
           <div className="mt-10 max-w-3xl space-y-5 text-base leading-relaxed text-muted-foreground">
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+            {paragraphs.map((paragraph, index) => (
+              <Reveal key={paragraph} delay={index * 0.05}>
+                <p>{paragraph}</p>
+              </Reveal>
             ))}
           </div>
         </div>
       </div>
 
+      <Reveal>
       <section className="mt-16 border-t border-border pt-10">
         <h2 className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
           {t("skillsLabel")}
@@ -99,6 +98,7 @@ export default async function AboutPage({
           </a>
         </Button>
       </div>
+      </Reveal>
     </Container>
   );
 }

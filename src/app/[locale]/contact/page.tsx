@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { ContactForm } from "@/components/contact-form";
+import { Reveal } from "@/components/reveal";
 import { Container, Eyebrow } from "@/components/section";
 import { buildMetadata } from "@/lib/metadata";
 import { resolveLocale } from "@/lib/locale";
@@ -24,6 +25,7 @@ export default async function ContactPage({
 
   return (
     <Container className="grid gap-16 py-20 md:py-28 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.1fr)]">
+      <Reveal>
       <div>
         <Eyebrow>{t("label")}</Eyebrow>
         <h1 className="mt-4 max-w-md text-4xl leading-tight font-medium tracking-tight text-balance sm:text-5xl">
@@ -37,7 +39,10 @@ export default async function ContactPage({
           {site.email}
         </a>
       </div>
-      <ContactForm />
+      </Reveal>
+      <Reveal from="side">
+        <ContactForm />
+      </Reveal>
     </Container>
   );
 }

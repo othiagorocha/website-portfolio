@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { cn } from "cn";
+import { easeOut } from "@/lib/motion";
 
 const files = ["profile.ts", "meetai.ts"] as const;
 
@@ -15,13 +17,33 @@ function Line({
   n: number;
   children: React.ReactNode;
 }) {
-  return (
-    <div className="grid grid-cols-[1.75rem_1fr] gap-4">
-      <span className="text-right text-muted-foreground/45 select-none">
-        {n}
-      </span>
+  const reduce = useReducedMotion();
+  const className = "grid grid-cols-[1.75rem_1fr] gap-4";
+  const content = (
+    <>
+      <span className="text-right text-muted-foreground/45 select-none">{n}</span>
       <span className="whitespace-pre">{children}</span>
-    </div>
+    </>
+  );
+
+  if (reduce) {
+    return <div className={className}>{content}</div>;
+  }
+
+  return (
+    <motion.div
+      className={className}
+      variants={{
+        hidden: { opacity: 0, y: 10 },
+        show: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.4, ease: easeOut },
+        },
+      }}
+    >
+      {content}
+    </motion.div>
   );
 }
 
@@ -114,10 +136,17 @@ function MeetaiFile() {
 
 export function HeroEditor() {
   const t = useTranslations("editor");
+  const reduce = useReducedMotion();
   const [active, setActive] = useState<FileName>("profile.ts");
+  const panel = active === "profile.ts" ? <ProfileFile /> : <MeetaiFile />;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-[0_24px_80px_-48px_rgba(0,0,0,0.8)]">
+    <motion.div
+      className="overflow-hidden rounded-xl border border-border bg-surface shadow-[0_24px_80px_-48px_rgba(0,0,0,0.8)]"
+      initial={reduce ? false : { opacity: 0, x: 36, y: 16 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      transition={{ duration: 0.85, delay: 0.2, ease: easeOut }}
+    >
       <div className="flex items-center gap-2 border-b border-border px-3">
         <div className="flex gap-1.5 py-3 pr-3" aria-hidden="true">
           <span className="size-2 rounded-full bg-border" />
@@ -136,34 +165,63 @@ export function HeroEditor() {
                 aria-selected={selected}
                 aria-controls={`panel-${file}`}
                 className={cn(
-                  "border-b px-3 py-3 font-mono text-xs transition-colors",
+                  "relative border-b px-3 py-3 font-mono text-xs transition-colors",
                   selected
-                    ? "border-brand text-foreground"
+                    ? "text-foreground"
                     : "border-transparent text-muted-foreground hover:text-foreground",
+                  selected && reduce && "border-brand",
+                  selected && !reduce && "border-transparent",
                 )}
                 onClick={() => setActive(file)}
               >
                 {file}
+                {selected && !reduce ? (
+                  <motion.span
+                    layoutId="editor-tab"
+                    className="absolute inset-x-3 -bottom-px h-px bg-brand"
+                    transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                  />
+                ) : null}
               </button>
             );
           })}
         </div>
       </div>
-      <div
-        role="tabpanel"
-        id={`panel-${active}`}
-        aria-labelledby={`tab-${active}`}
-        className="overflow-x-auto px-4 py-5 font-mono text-[13px] leading-6 text-foreground"
-      >
-        {active === "profile.ts" ? <ProfileFile /> : <MeetaiFile />}
+      <div className="overflow-x-auto px-4 py-5 font-mono text-[13px] leading-6 text-foreground">
+        {reduce ? (
+          <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`}>
+            {panel}
+          </div>
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              role="tabpanel"
+              id={`panel-${active}`}
+              aria-labelledby={`tab-${active}`}
+              initial="hidden"
+              animate="show"
+              exit="exit"
+              variants={{
+                hidden: {},
+                show: {
+                  transition: { staggerChildren: 0.035, delayChildren: 0.02 },
+                },
+                exit: { opacity: 0, transition: { duration: 0.12 } },
+              }}
+            >
+              {panel}
+            </motion.div>
+          </AnimatePresence>
+        )}
       </div>
       <div className="flex items-center justify-between border-t border-border px-4 py-2 font-mono text-[11px] text-muted-foreground">
         <span>TypeScript</span>
         <span className="inline-flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
+          <span className="pulse-dot size-1.5 rounded-full bg-brand" aria-hidden="true" />
           <Dim>{t("status")}</Dim> <Key>true</Key>
         </span>
       </div>
-    </div>
+    </motion.div>
   );
 }

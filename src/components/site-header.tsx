@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Menu } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -31,6 +32,7 @@ export function SiteHeader() {
   const t = useTranslations("nav");
   const locale = useLocale() as AppLocale;
   const pathname = usePathname();
+  const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [hash, setHash] = useState("");
   const [open, setOpen] = useState(false);
@@ -70,7 +72,7 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b transition-colors",
+        "sticky top-0 z-40 border-b transition-[background-color,border-color] duration-500",
         scrolled
           ? "border-border bg-background"
           : "border-transparent bg-transparent",
@@ -80,7 +82,7 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label={t("monogram")}
-          className="inline-flex size-8 items-center justify-center rounded-md border border-border font-mono text-xs tracking-wide text-foreground"
+          className="inline-flex size-8 items-center justify-center rounded-md border border-border font-mono text-xs tracking-wide text-foreground transition-transform duration-300 hover:-translate-y-px"
         >
           TR
         </Link>
@@ -90,7 +92,7 @@ export function SiteHeader() {
               key={link.key}
               href={link.href}
               className={cn(
-                "text-sm transition-colors",
+                "relative text-sm transition-colors",
                 active(link.href)
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -98,6 +100,13 @@ export function SiteHeader() {
               aria-current={active(link.href) ? "page" : undefined}
             >
               {t(link.key)}
+              {active(link.href) && !reduce ? (
+                <motion.span
+                  layoutId="nav-current"
+                  className="absolute inset-x-0 -bottom-1 h-px bg-foreground"
+                  transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                />
+              ) : null}
             </Link>
           ))}
         </nav>
@@ -120,18 +129,39 @@ export function SiteHeader() {
               <SheetHeader>
                 <SheetTitle>{t("menuTitle")}</SheetTitle>
               </SheetHeader>
-              <nav className="flex flex-col gap-1 px-4" aria-label={t("mobileNav")}>
+              <motion.nav
+                className="flex flex-col gap-1 px-4"
+                aria-label={t("mobileNav")}
+                initial={reduce ? false : "hidden"}
+                animate="show"
+                variants={{
+                  hidden: {},
+                  show: { transition: { staggerChildren: 0.05, delayChildren: 0.08 } },
+                }}
+              >
                 {links.map((link) => (
-                  <SheetClose key={link.key} asChild>
-                    <Link
-                      href={link.href}
-                      className="rounded-md px-2 py-2 text-base text-foreground"
-                    >
-                      {t(link.key)}
-                    </Link>
-                  </SheetClose>
+                  <motion.div
+                    key={link.key}
+                    variants={
+                      reduce
+                        ? undefined
+                        : {
+                            hidden: { opacity: 0, x: 16 },
+                            show: { opacity: 1, x: 0, transition: { duration: 0.35 } },
+                          }
+                    }
+                  >
+                    <SheetClose asChild>
+                      <Link
+                        href={link.href}
+                        className="block rounded-md px-2 py-2 text-base text-foreground"
+                      >
+                        {t(link.key)}
+                      </Link>
+                    </SheetClose>
+                  </motion.div>
                 ))}
-              </nav>
+              </motion.nav>
               <div className="px-4 sm:hidden">
                 <SheetClose asChild>{resume}</SheetClose>
               </div>
