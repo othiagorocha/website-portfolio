@@ -62,7 +62,7 @@ export default async function HomePage({
     <>
       <section className="relative overflow-hidden">
         <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <Container className="relative py-20 lg:py-28">
+        <Container className="relative pt-10 pb-20 lg:pt-[4.5rem] lg:pb-28">
           <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.8fr)] lg:gap-16">
             <HeroCopy
               available={hero("available")}
