@@ -1,43 +1,111 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { easeOut } from "@/lib/motion";
 
+type Token = { text: string; tone?: "key" };
+
+const profileLines: Token[][] = [
+  [
+    { text: "const", tone: "key" },
+    { text: " developer = {" },
+  ],
+  [{ text: '  name: "Thiago Rocha",' }],
+  [{ text: '  role: "Full Stack Developer",' }],
+  [{ text: '  location: "Brazil",' }],
+  [{ text: '  experience: "4 years",' }],
+  [{ text: "  stack: {" }],
+  [{ text: '    frontend: ["React", "Next.js", "TypeScript"],' }],
+  [{ text: '    backend: ["Node.js", "tRPC"],' }],
+  [{ text: '    database: ["PostgreSQL", "Drizzle ORM"],' }],
+  [{ text: '    ai: ["OpenAI", "Inngest"],' }],
+  [{ text: "  }," }],
+  [
+    { text: "  availableForWork: " },
+    { text: "true", tone: "key" },
+    { text: "," },
+  ],
+  [{ text: "};" }],
+];
+
+const charsPerSecond = 28;
+
+function lineLength(tokens: Token[]) {
+  return tokens.reduce((total, token) => total + token.text.length, 0);
+}
+
+const profileLength = profileLines.reduce((total, line) => total + lineLength(line), 0);
+
 function Line({
   n,
-  children,
+  tokens,
+  visible,
+  caret,
 }: {
   n: number;
-  children: React.ReactNode;
+  tokens: Token[];
+  visible: number;
+  caret: boolean;
 }) {
-  const reduce = useReducedMotion();
-  const className = "grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 sm:gap-4";
-  const content = (
-    <>
-      <span className="text-right text-muted-foreground/45 select-none">{n}</span>
-      <span className="min-w-0 whitespace-pre-wrap">{children}</span>
-    </>
+  const starts = tokens.map((_, index) =>
+    tokens.slice(0, index).reduce((total, token) => total + token.text.length, 0),
   );
 
-  if (reduce) {
-    return <div className={className}>{content}</div>;
-  }
+  return (
+    <div className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 sm:gap-4">
+      <span
+        className={`text-right text-muted-foreground/45 select-none ${visible > 0 ? "" : "invisible"}`}
+      >
+        {n}
+      </span>
+      <span className="min-w-0 whitespace-pre-wrap">
+        {tokens.map((token, index) => {
+          const start = starts[index];
+          const shown = Math.max(0, Math.min(token.text.length, visible - start));
+          const caretHere = caret && visible >= start && visible < start + token.text.length;
+
+          return (
+            <span key={index} className={token.tone === "key" ? "text-brand" : undefined}>
+              {token.text.slice(0, shown)}
+              {caretHere ? <span className="typing-caret" aria-hidden="true" /> : null}
+              {shown < token.text.length ? (
+                <span className="invisible">{token.text.slice(shown)}</span>
+              ) : null}
+            </span>
+          );
+        })}
+        {caret && visible >= lineLength(tokens) ? (
+          <span className="typing-caret" aria-hidden="true" />
+        ) : null}
+      </span>
+    </div>
+  );
+}
+
+function ProfileCode({ typed }: { typed: number }) {
+  const lengths = profileLines.map(lineLength);
+  const starts = lengths.map((_, index) =>
+    lengths.slice(0, index).reduce((total, length) => total + length, 0),
+  );
 
   return (
-    <motion.div
-      className={className}
-      variants={{
-        hidden: { opacity: 0, y: 10 },
-        show: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.4, ease: easeOut },
-        },
-      }}
-    >
-      {content}
-    </motion.div>
+    <>
+      {profileLines.map((tokens, index) => {
+        const start = starts[index];
+        const length = lengths[index];
+        return (
+          <Line
+            key={index}
+            n={index + 1}
+            tokens={tokens}
+            visible={Math.max(0, Math.min(length, typed - start))}
+            caret={typed >= start && typed < start + length}
+          />
+        );
+      })}
+    </>
   );
 }
 
@@ -45,66 +113,30 @@ function Key({ children }: { children: React.ReactNode }) {
   return <span className="text-brand">{children}</span>;
 }
 
-function Str({ children }: { children: React.ReactNode }) {
-  return <span>{children}</span>;
-}
-
 function Dim({ children }: { children: React.ReactNode }) {
   return <span className="text-muted-foreground">{children}</span>;
-}
-
-function ProfileFile() {
-  return (
-    <>
-      <Line n={1}>
-        <Key>const</Key> developer = {"{"}
-      </Line>
-      <Line n={2}>
-        {"  "}name: <Str>&quot;Thiago Rocha&quot;</Str>,
-      </Line>
-      <Line n={3}>
-        {"  "}role: <Str>&quot;Full Stack Developer&quot;</Str>,
-      </Line>
-      <Line n={4}>
-        {"  "}location: <Str>&quot;Brazil&quot;</Str>,
-      </Line>
-      <Line n={5}>
-        {"  "}experience: <Str>&quot;4 years&quot;</Str>,
-      </Line>
-      <Line n={6}>
-        {"  "}stack: {"{"}
-      </Line>
-      <Line n={7}>
-        {"    "}frontend: [<Str>&quot;React&quot;</Str>,{" "}
-        <Str>&quot;Next.js&quot;</Str>, <Str>&quot;TypeScript&quot;</Str>],
-      </Line>
-      <Line n={8}>
-        {"    "}backend: [<Str>&quot;Node.js&quot;</Str>,{" "}
-        <Str>&quot;tRPC&quot;</Str>],
-      </Line>
-      <Line n={9}>
-        {"    "}database: [<Str>&quot;PostgreSQL&quot;</Str>,{" "}
-        <Str>&quot;Drizzle ORM&quot;</Str>],
-      </Line>
-      <Line n={10}>
-        {"    "}ai: [<Str>&quot;OpenAI&quot;</Str>, <Str>&quot;Inngest&quot;</Str>
-        ],
-      </Line>
-      <Line n={11}>
-        {"  "}
-        {"}"},
-      </Line>
-      <Line n={12}>
-        {"  "}availableForWork: <Key>true</Key>,
-      </Line>
-      <Line n={13}>{"}"};</Line>
-    </>
-  );
 }
 
 export function HeroEditor() {
   const t = useTranslations("editor");
   const reduce = useReducedMotion();
+  const [typed, setTyped] = useState(reduce ? profileLength : 0);
+
+  useEffect(() => {
+    if (reduce) return;
+    let frame = 0;
+    const start = performance.now() + 350;
+
+    const tick = (now: number) => {
+      const next =
+        now < start ? 0 : Math.min(profileLength, Math.floor(((now - start) / 1000) * charsPerSecond));
+      setTyped(next);
+      if (next < profileLength) frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [reduce]);
 
   return (
     <motion.div
@@ -125,22 +157,10 @@ export function HeroEditor() {
         </div>
       </div>
       <div className="overflow-x-auto px-4 py-5 font-mono text-[13px] leading-6 text-foreground">
-        {reduce ? (
-          <ProfileFile />
-        ) : (
-          <motion.div
-            initial="hidden"
-            animate="show"
-            variants={{
-              hidden: {},
-              show: {
-                transition: { staggerChildren: 0.035, delayChildren: 0.02 },
-              },
-            }}
-          >
-            <ProfileFile />
-          </motion.div>
-        )}
+        <p className="sr-only">{profileLines.map((line) => line.map((token) => token.text).join("")).join("\n")}</p>
+        <div aria-hidden="true">
+          <ProfileCode typed={reduce ? profileLength : typed} />
+        </div>
       </div>
       <div className="flex items-center justify-between border-t border-border px-4 py-2 font-mono text-[11px] text-muted-foreground">
         <span>TypeScript</span>

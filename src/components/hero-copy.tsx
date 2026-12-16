@@ -1,7 +1,31 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { easeOut } from "@/lib/motion";
+
+const charsPerSecond = 55;
+
+function TypedText({
+  text,
+  typed,
+  caret,
+}: {
+  text: string;
+  typed: number;
+  caret: boolean;
+}) {
+  const shown = Math.max(0, Math.min(text.length, typed));
+
+  return (
+    <span aria-hidden="true">
+      {text.slice(0, shown)}
+      {caret && shown < text.length ? <span className="typing-caret" /> : null}
+      {shown < text.length ? <span className="invisible">{text.slice(shown)}</span> : null}
+      {caret && shown >= text.length ? <span className="typing-caret" /> : null}
+    </span>
+  );
+}
 
 const rise = {
   hidden: { opacity: 0, y: 18 },
@@ -29,6 +53,26 @@ export function HeroCopy({
 }) {
   const reduce = useReducedMotion();
   const words = title.split(" ");
+  const typedLength = role.length + description.length;
+  const [typed, setTyped] = useState(reduce ? typedLength : 0);
+
+  useEffect(() => {
+    if (reduce) return;
+    let frame = 0;
+    const start = performance.now() + 900;
+
+    const tick = (now: number) => {
+      const next =
+        now < start
+          ? 0
+          : Math.min(typedLength, Math.floor(((now - start) / 1000) * charsPerSecond));
+      setTyped(next);
+      if (next < typedLength) frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [reduce, typedLength]);
 
   const availableLine = (
     <p className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground">
@@ -37,11 +81,25 @@ export function HeroCopy({
     </p>
   );
 
-  const roleLine = <p className="mt-4 text-xl text-foreground sm:text-2xl">{role}</p>;
+  const roleLine = (
+    <p className="mt-4 text-xl text-foreground sm:text-2xl">
+      <span className="sr-only">{role}</span>
+      <TypedText
+        text={role}
+        typed={Math.min(typed, role.length)}
+        caret={!reduce && typed < role.length}
+      />
+    </p>
+  );
 
   const descriptionLine = (
     <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
-      {description}
+      <span className="sr-only">{description}</span>
+      <TypedText
+        text={description}
+        typed={Math.max(0, typed - role.length)}
+        caret={!reduce && typed >= role.length && typed < typedLength}
+      />
     </p>
   );
 
