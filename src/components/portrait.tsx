@@ -33,12 +33,13 @@ export function Portrait({
         transition={{ duration: 1.15, ease: easeOut }}
       >
         <Image
-          src="/thiago-rocha.jpg"
+          src="/thiago-transicao.gif"
           alt={alt}
-          width={900}
-          height={1125}
+          width={480}
+          height={480}
           priority
-          className="h-full w-full object-cover object-[center_15%]"
+          unoptimized
+          className="h-full w-full object-cover object-center"
         />
       </motion.div>
     </motion.div>
