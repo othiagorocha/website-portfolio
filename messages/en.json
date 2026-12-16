@@ -4,11 +4,13 @@
     "title": "Thiago Rocha · Full Stack Developer",
     "description": "Full stack developer with four years of experience building web applications for sales and operations teams. Available for remote opportunities.",
     "aboutTitle": "About",
-    "aboutDescription": "Four years at Lavive building internal tools for orders, integrations, and administration, plus the personal project MeetAI.",
+    "aboutDescription": "Four years at Lavive building internal tools for orders, integrations, and administration, the CIA VAMU website, and the personal project MeetAI.",
     "projectsTitle": "Projects",
-    "projectsDescription": "MeetAI, a personal TypeScript application for video meetings with AI agents and subscription billing in sandbox mode.",
+    "projectsDescription": "The live CIA VAMU website, and MeetAI, a personal application for video meetings with AI agents.",
     "meetaiTitle": "MeetAI",
     "meetaiDescription": "Personal project for video meetings with custom AI agents, transcription summaries, and Polar billing in sandbox mode.",
+    "ciaVamuTitle": "CIA VAMU",
+    "ciaVamuDescription": "Website for the CIA VAMU ministry, with an agenda, photo albums, prayer requests, and an admin area for the team.",
     "contactTitle": "Contact",
     "contactDescription": "Contact Thiago Rocha about remote full stack opportunities."
   },
@@ -80,7 +82,7 @@
   "aboutPreview": {
     "label": "About",
     "title": "I connect a business need to a feature someone can use.",
-    "body": "At Lavive I worked on order import, integration logs, and an internal dashboard. I am looking for a remote full stack role where I can own features and keep learning from other engineers.",
+    "body": "At Lavive I worked on order import, integration logs, and an internal dashboard. I also shipped the CIA VAMU website. I am looking for a remote full stack role where I can own features and keep learning from other engineers.",
     "link": "More about me"
   },
   "contactCta": {
@@ -96,9 +98,28 @@
   "projects": {
     "label": "Projects",
     "title": "What I can show in public.",
-    "body": "The systems I built at Lavive were internal, so they stay in Experience. MeetAI is the project I can walk through here.",
+    "body": "The systems I built at Lavive were internal, so they stay in Experience. Here are the live CIA VAMU website and MeetAI.",
     "link": "Open the case study",
-    "visit": "Open MeetAI"
+    "items": [
+      {
+        "slug": "cia-vamu",
+        "kicker": "Live website",
+        "name": "CIA VAMU",
+        "stack": "Next.js · TypeScript · PostgreSQL",
+        "title": "CIA VAMU publishes its agenda, albums, and prayer requests on a site the team runs.",
+        "body": "I built the ministry website and the admin area where the team creates events, organizes photos, receives messages, and follows what was published.",
+        "visit": "Open the site"
+      },
+      {
+        "slug": "meetai",
+        "kicker": "Personal project",
+        "name": "MeetAI",
+        "stack": "Next.js · TypeScript · PostgreSQL",
+        "title": "MeetAI is a video meeting app with custom AI agents and subscription billing.",
+        "body": "I built the billing flow in Polar's sandbox, server-side free-plan limits, the live voice connection, and the background job that writes the meeting summary.",
+        "visit": "Open MeetAI"
+      }
+    ]
   },
   "meetai": {
     "back": "All projects",
@@ -139,11 +160,51 @@
       }
     ]
   },
+  "ciaVamu": {
+    "back": "All projects",
+    "kicker": "Live website",
+    "title": "CIA VAMU",
+    "lede": "Website for the CIA VAMU ministry — Vision, Art, Mission, Anointing — covering theater, travel, and outreach. The public site and the team admin are live.",
+    "visit": "Open the site",
+    "stackLabel": "Stack",
+    "builtLabel": "What I built",
+    "flowLabel": "How content reaches the site",
+    "points": [
+      "Public area with a home page, about page, agenda, albums and nested albums, prayer requests, and a contact form that stores the message.",
+      "Admin area with Better Auth. The team signs in, or joins through an invite token with an expiry and a use limit.",
+      "Agenda with a calendar, color-coded event types, publishing, archiving, likes, comments, and mentions.",
+      "Albums uploaded to Supabase Storage, with a cover, a sub-album hierarchy, and batch photo selection.",
+      "Admin notifications, document folders, and an audit log of team actions."
+    ],
+    "steps": [
+      {
+        "title": "Published content",
+        "body": "The home page shows upcoming events and published albums. Unpublished items stay in the admin."
+      },
+      {
+        "title": "Agenda and albums",
+        "body": "The agenda lists public events. Each album opens its photos, including those in a sub-album."
+      },
+      {
+        "title": "Team",
+        "body": "An invite creates access. Admins publish events, photos, links, and what appears on the about page."
+      },
+      {
+        "title": "Conversation on the content",
+        "body": "Members like and comment on events and photos. A mention creates a notification in the admin."
+      },
+      {
+        "title": "Record",
+        "body": "Admin actions stay in the audit log, with who did it, what changed, and when."
+      }
+    ]
+  },
   "about": {
     "label": "About",
     "title": "Full stack developer, four years at Lavive.",
     "paragraphs": [
       "I am a full stack developer with four years of experience at Lavive, in Ibitinga, São Paulo. I like understanding a business need and turning it into a feature people can actually use. I am looking for an international remote role where I can own features and keep learning from other engineers.",
+      "Outside Lavive, I built the CIA VAMU website for a ministry of theater, travel, and outreach. The public site and the team admin are live, with an agenda, albums, prayer requests, and control over what gets published.",
       "One place that work came together was LIS, an internal dashboard. It brought order data, a customer integration log, consulting data retrieved through APIs, embedded Power BI reports, and user administration into one place. Authentication and user management went through Keycloak and its API.",
       "Another workflow was importing orders from Ploomes into GVM, the system used to manage customers and orders. Sales staff had been entering each order by hand. My leader built the integration API. I built the front end: the login page, the order table, and an order details modal with an import button. People could review an order and start the import, which cut down the repetitive typing.",
       "GVM did not show clearly whether a customer registration or update had worked. I added a log that showed the operation, whether it succeeded, and the reason for a failure.",

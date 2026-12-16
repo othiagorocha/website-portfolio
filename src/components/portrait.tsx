@@ -9,7 +9,7 @@ export function Portrait({ alt }: { alt: string }) {
 
   return (
     <motion.div
-      className="aspect-[4/5] w-full max-w-64 overflow-hidden rounded-xl border border-border lg:sticky lg:top-24"
+      className="mx-auto aspect-[4/5] w-full max-w-64 overflow-hidden rounded-xl border border-border lg:sticky lg:top-24 lg:mx-0"
       initial={reduce ? false : { clipPath: "inset(14% 0% 0% 0%)" }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
       viewport={{ once: true, margin: "-10% 0px" }}

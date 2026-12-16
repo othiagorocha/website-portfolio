@@ -7,23 +7,52 @@ import { buildMetadata } from "@/lib/metadata";
 import { resolveLocale } from "@/lib/locale";
 import { site } from "@/lib/site";
 
-const stack = [
-  "Next.js",
-  "TypeScript",
-  "PostgreSQL",
-  "Drizzle ORM",
-  "tRPC",
-  "Better Auth",
-  "Polar",
-  "Stream Video",
-  "OpenAI",
-  "Inngest",
-];
+const projects = {
+  meetai: {
+    namespace: "meetai",
+    meta: "meetai",
+    href: site.links.meetai,
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "tRPC",
+      "Better Auth",
+      "Polar",
+      "Stream Video",
+      "OpenAI",
+      "Inngest",
+    ],
+  },
+  "cia-vamu": {
+    namespace: "ciaVamu",
+    meta: "ciaVamu",
+    href: site.links.ciaVamu,
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "tRPC",
+      "TanStack Query",
+      "Better Auth",
+      "Supabase Storage",
+      "Tailwind CSS",
+      "Zod",
+    ],
+  },
+} as const;
 
+type ProjectSlug = keyof typeof projects;
 type Step = { title: string; body: string };
 
+function isProjectSlug(slug: string): slug is ProjectSlug {
+  return slug in projects;
+}
+
 export function generateStaticParams() {
-  return [{ slug: "meetai" }];
+  return Object.keys(projects).map((slug) => ({ slug }));
 }
 
 export const instant = false;
@@ -36,11 +65,11 @@ export async function generateMetadata({
   const { slug, ...localeParams } = await params;
   const locale = await resolveLocale(Promise.resolve(localeParams));
 
-  if (slug !== "meetai") {
+  if (!isProjectSlug(slug)) {
     return {};
   }
 
-  return buildMetadata(locale, "meetai", "/projects/meetai");
+  return buildMetadata(locale, projects[slug].meta, `/projects/${slug}`);
 }
 
 export default async function ProjectPage({
@@ -51,11 +80,12 @@ export default async function ProjectPage({
   const { slug, ...localeParams } = await params;
   await resolveLocale(Promise.resolve(localeParams));
 
-  if (slug !== "meetai") {
+  if (!isProjectSlug(slug)) {
     notFound();
   }
 
-  const t = await getTranslations("meetai");
+  const project = projects[slug];
+  const t = await getTranslations(project.namespace);
   const points = t.raw("points") as string[];
   const steps = t.raw("steps") as Step[];
 
@@ -76,14 +106,14 @@ export default async function ProjectPage({
         {t("lede")}
       </p>
       <a
-        href={site.links.meetai}
+        href={project.href}
         target="_blank"
         rel="noreferrer"
         className="mt-8 inline-flex flex-col gap-1 text-sm text-brand transition-colors hover:text-brand-hover"
       >
         {t("visit")}
         <span className="font-mono text-xs text-muted-foreground">
-          {new URL(site.links.meetai).host}
+          {new URL(project.href).host}
         </span>
       </a>
       </Reveal>
@@ -94,7 +124,7 @@ export default async function ProjectPage({
           {t("stackLabel")}
         </p>
         <ul className="mt-4 flex flex-wrap gap-2">
-          {stack.map((item) => (
+          {project.stack.map((item) => (
             <li
               key={item}
               className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs text-foreground"

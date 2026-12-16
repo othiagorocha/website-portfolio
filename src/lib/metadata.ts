@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 
-type PageKey = "home" | "about" | "projects" | "meetai" | "contact";
+type PageKey = "home" | "about" | "projects" | "meetai" | "ciaVamu" | "contact";
 
 export async function buildMetadata(
   locale: string,

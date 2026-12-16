@@ -7,6 +7,7 @@ export const site = {
     github: "",
     linkedin: "",
     meetai: "https://meetai-sigma-seven.vercel.app/",
+    ciaVamu: "https://ciavamu.com.br/",
   },
   resumes: {
     en: "/resume/thiago-rocha-en.pdf",

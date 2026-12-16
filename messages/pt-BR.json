@@ -4,11 +4,13 @@
     "title": "Thiago Rocha · Desenvolvedor Full Stack",
     "description": "Desenvolvedor full stack com quatro anos de experiência em aplicações web para equipes de vendas e operações. Disponível para oportunidades remotas.",
     "aboutTitle": "Sobre",
-    "aboutDescription": "Quatro anos na Lavive em ferramentas internas de pedidos, integrações e administração, além do projeto pessoal MeetAI.",
+    "aboutDescription": "Quatro anos na Lavive em ferramentas internas de pedidos, integrações e administração, o site da CIA VAMU e o projeto pessoal MeetAI.",
     "projectsTitle": "Projetos",
-    "projectsDescription": "MeetAI, uma aplicação pessoal em TypeScript para reuniões por vídeo com agentes de IA e cobrança por assinatura em ambiente de testes.",
+    "projectsDescription": "O site da CIA VAMU, no ar, e o MeetAI, uma aplicação pessoal de reuniões por vídeo com agentes de IA.",
     "meetaiTitle": "MeetAI",
     "meetaiDescription": "Projeto pessoal de reuniões por vídeo com agentes de IA, resumo de transcrição e cobrança Polar em ambiente de testes.",
+    "ciaVamuTitle": "CIA VAMU",
+    "ciaVamuDescription": "Site do ministério CIA VAMU, com agenda, álbuns, oração e um painel para a equipe publicar e administrar o conteúdo.",
     "contactTitle": "Contato",
     "contactDescription": "Fale com Thiago Rocha sobre oportunidades remotas de desenvolvimento full stack."
   },
@@ -80,7 +82,7 @@
   "aboutPreview": {
     "label": "Sobre",
     "title": "Ligo uma necessidade do negócio a uma função que alguém consegue usar.",
-    "body": "Na Lavive trabalhei com importação de pedidos, logs de integração e um painel interno. Procuro uma vaga remota de full stack em que eu possa assumir funcionalidades e continuar aprendendo com outros engenheiros.",
+    "body": "Na Lavive trabalhei com importação de pedidos, logs de integração e um painel interno. Também coloquei no ar o site da CIA VAMU. Procuro uma vaga remota de full stack em que eu possa assumir funcionalidades e continuar aprendendo com outros engenheiros.",
     "link": "Mais sobre mim"
   },
   "contactCta": {
@@ -96,9 +98,28 @@
   "projects": {
     "label": "Projetos",
     "title": "O que posso mostrar em público.",
-    "body": "Os sistemas que construí na Lavive eram internos, então ficam na Experiência. O MeetAI é o projeto que consigo detalhar aqui.",
+    "body": "Os sistemas que construí na Lavive eram internos, então ficam na Experiência. Aqui estão o site da CIA VAMU, no ar, e o MeetAI.",
     "link": "Abrir o estudo",
-    "visit": "Abrir o MeetAI"
+    "items": [
+      {
+        "slug": "cia-vamu",
+        "kicker": "Site em produção",
+        "name": "CIA VAMU",
+        "stack": "Next.js · TypeScript · PostgreSQL",
+        "title": "A CIA VAMU publica agenda, álbuns e oração em um site que a equipe administra.",
+        "body": "Construí o site do ministério e o painel em que a equipe cria eventos, organiza fotos, recebe mensagens e acompanha o que foi publicado.",
+        "visit": "Abrir o site"
+      },
+      {
+        "slug": "meetai",
+        "kicker": "Projeto pessoal",
+        "name": "MeetAI",
+        "stack": "Next.js · TypeScript · PostgreSQL",
+        "title": "O MeetAI é uma aplicação de reuniões por vídeo com agentes de IA e cobrança por assinatura.",
+        "body": "Implementei o fluxo de cobrança no sandbox da Polar, os limites do plano gratuito no servidor, a conexão de voz ao vivo e a tarefa em segundo plano que grava o resumo da reunião.",
+        "visit": "Abrir o MeetAI"
+      }
+    ]
   },
   "meetai": {
     "back": "Todos os projetos",
@@ -139,11 +160,51 @@
       }
     ]
   },
+  "ciaVamu": {
+    "back": "Todos os projetos",
+    "kicker": "Site em produção",
+    "title": "CIA VAMU",
+    "lede": "Site do ministério CIA VAMU — Visão, Arte, Missão, Unção — para teatro, viagens e evangelismo. A área pública e o painel da equipe estão no ar.",
+    "visit": "Abrir o site",
+    "stackLabel": "Stack",
+    "builtLabel": "O que implementei",
+    "flowLabel": "Como o conteúdo chega ao site",
+    "points": [
+      "Área pública com home, quem somos, agenda, álbuns e subálbuns, pedidos de oração e um formulário de contato que grava a mensagem no banco.",
+      "Painel com Better Auth. A equipe entra por login ou por um convite com token, prazo e limite de usos.",
+      "Agenda com calendário, tipos de evento com cor, publicação, arquivamento, curtidas, comentários e menções.",
+      "Álbuns com upload para o Supabase Storage, capa, hierarquia de subálbuns e seleção de fotos em lote.",
+      "Notificações no painel, pastas de documentos e um registro de auditoria das ações da equipe."
+    ],
+    "steps": [
+      {
+        "title": "Conteúdo publicado",
+        "body": "A home mostra os próximos eventos e os álbuns publicados. O que não está publicado fica só no painel."
+      },
+      {
+        "title": "Agenda e álbuns",
+        "body": "A agenda lista os eventos públicos. Cada álbum abre as fotos, inclusive as de um subálbum."
+      },
+      {
+        "title": "Equipe",
+        "body": "Um convite cria o acesso. Quem administra publica eventos, fotos, links e o que aparece em Quem somos."
+      },
+      {
+        "title": "Conversa no conteúdo",
+        "body": "Membros curtem e comentam eventos e fotos. Uma menção gera notificação no painel."
+      },
+      {
+        "title": "Registro",
+        "body": "As ações do painel ficam no log de auditoria, com quem fez, o que mudou e quando."
+      }
+    ]
+  },
   "about": {
     "label": "Sobre",
     "title": "Desenvolvedor full stack, quatro anos na Lavive.",
     "paragraphs": [
       "Sou desenvolvedor full stack e passei quatro anos na Lavive, em Ibitinga, São Paulo. Gosto de entender uma necessidade do negócio e transformá-la em uma função que as pessoas realmente usam. Procuro uma vaga remota internacional em que eu possa assumir funcionalidades e continuar aprendendo com outros engenheiros.",
+      "Fora da Lavive, construí o site da CIA VAMU, um ministério de teatro, viagens e evangelismo. O site público e o painel da equipe estão no ar, com agenda, álbuns, pedidos de oração e a administração do que é publicado.",
       "Um trabalho que reuniu isso foi o LIS, um painel interno. Ele concentrava dados de pedidos, o log de integração de clientes, dados de consultoria obtidos por APIs, relatórios do Power BI incorporados e a administração de usuários. Autenticação e gestão de usuários passavam pelo Keycloak e pela API dele.",
       "Outro fluxo era a importação de pedidos do Ploomes para o GVM, o sistema usado para gerenciar clientes e pedidos. A equipe de vendas digitava cada pedido. Meu líder construiu a API de integração. Eu fiz o front-end: a página de login, a tabela de pedidos e um modal de detalhes com o botão de importar. A equipe conferia o pedido e iniciava a importação, em vez de redigitar tudo.",
       "O GVM não deixava claro se um cadastro ou uma atualização de cliente tinha funcionado. Criei um log que mostrava a operação, se ela tinha dado certo e o motivo de uma falha.",

@@ -25,6 +25,21 @@ type Role = {
   points: string[];
 };
 
+type ProjectItem = {
+  slug: "cia-vamu" | "meetai";
+  kicker: string;
+  name: string;
+  stack: string;
+  title: string;
+  body: string;
+  visit: string;
+};
+
+const projectHrefs = {
+  "cia-vamu": site.links.ciaVamu,
+  meetai: site.links.meetai,
+} as const;
+
 export default async function HomePage({
   params,
 }: {
@@ -34,6 +49,7 @@ export default async function HomePage({
   const hero = await getTranslations("hero");
   const social = await getTranslations("social");
   const work = await getTranslations("work");
+  const projects = await getTranslations("projects");
   const experience = await getTranslations("experience");
   const about = await getTranslations("aboutPreview");
   const contact = await getTranslations("contactCta");
@@ -88,38 +104,42 @@ export default async function HomePage({
           <Reveal>
             <Eyebrow>{work("label")}</Eyebrow>
           </Reveal>
-          <Reveal delay={0.08}>
           <div>
-            <p className="font-mono text-xs text-muted-foreground">
-              {work("kicker")} · MeetAI · Next.js · TypeScript · PostgreSQL
-            </p>
-            <h2 className="mt-4 max-w-2xl text-3xl leading-tight font-medium tracking-tight text-balance sm:text-4xl">
-              {work("title")}
-            </h2>
-            <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">
-              {work("body")}
-            </p>
-            <div className="mt-8 flex flex-wrap items-start gap-x-8 gap-y-4">
-              <Link
-                href="/projects/meetai"
-                className="text-sm text-brand transition-colors hover:text-brand-hover"
-              >
-                {work("link")}
-              </Link>
-              <a
-                href={site.links.meetai}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex flex-col gap-1 text-sm text-brand transition-colors hover:text-brand-hover"
-              >
-                {work("visit")}
-                <span className="font-mono text-xs text-muted-foreground">
-                  {new URL(site.links.meetai).host}
-                </span>
-              </a>
-            </div>
+            {(projects.raw("items") as ProjectItem[]).map((item, index) => (
+              <Reveal key={item.slug} delay={index * 0.08}>
+                <article className={index === 0 ? undefined : "mt-14 border-t border-border pt-14"}>
+                  <p className="font-mono text-xs text-muted-foreground">
+                    {item.kicker} · {item.name} · {item.stack}
+                  </p>
+                  <h2 className="mt-4 max-w-2xl text-3xl leading-tight font-medium tracking-tight text-balance sm:text-4xl">
+                    {item.title}
+                  </h2>
+                  <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">
+                    {item.body}
+                  </p>
+                  <div className="mt-8 flex flex-wrap items-start gap-x-8 gap-y-4">
+                    <Link
+                      href={`/projects/${item.slug}`}
+                      className="text-sm text-brand transition-colors hover:text-brand-hover"
+                    >
+                      {work("link")}
+                    </Link>
+                    <a
+                      href={projectHrefs[item.slug]}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex flex-col gap-1 text-sm text-brand transition-colors hover:text-brand-hover"
+                    >
+                      {item.visit}
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {new URL(projectHrefs[item.slug]).host}
+                      </span>
+                    </a>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
-          </Reveal>
         </Container>
       </section>
 
