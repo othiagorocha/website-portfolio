@@ -47,6 +47,7 @@
     "based": "No Brasil",
     "timezone": "UTC-3",
     "years": "4 anos de experiência profissional",
+    "technologies": "Tecnologias",
     "viewWork": "Ver meu trabalho",
     "downloadResume": "Baixar currículo"
   },
@@ -97,8 +98,8 @@
   },
   "projects": {
     "label": "Projetos",
-    "title": "O que posso mostrar em público.",
-    "body": "Os sistemas que construí na Lavive eram internos, então ficam na Experiência. Aqui estão o site da CIA VAMU, no ar, e o MeetAI.",
+    "title": "Projetos em que trabalhei.",
+    "body": "Na Lavive, o LIS reuniu pedidos, relatórios e a gestão de usuários. Aqui estão o site da CIA VAMU, no ar, e o MeetAI.",
     "link": "Abrir o estudo",
     "items": [
       {
@@ -201,14 +202,16 @@
   },
   "about": {
     "label": "Sobre",
-    "title": "Desenvolvedor full stack, quatro anos na Lavive.",
+    "title": "Thiago Rocha",
+    "role": "Desenvolvedor Full Stack",
+    "subtitle": "Quatro anos de experiência",
     "paragraphs": [
-      "Sou desenvolvedor full stack e passei quatro anos na Lavive, em Ibitinga, São Paulo. Gosto de entender uma necessidade do negócio e transformá-la em uma função que as pessoas realmente usam. Procuro uma vaga remota internacional em que eu possa assumir funcionalidades e continuar aprendendo com outros engenheiros.",
+      "Sou brasileiro, desenvolvedor full stack, e passei quatro anos na Lavive, em Ibitinga, São Paulo. Gosto de entender uma necessidade do negócio e transformá-la em uma função que as pessoas realmente usam. Procuro uma vaga remota internacional em que eu possa assumir funcionalidades e continuar aprendendo com outros engenheiros.",
       "Fora da Lavive, construí o site da CIA VAMU, um ministério de teatro, viagens e evangelismo. O site público e o painel da equipe estão no ar, com agenda, álbuns, pedidos de oração e a administração do que é publicado.",
       "Um trabalho que reuniu isso foi o LIS, um painel interno. Ele concentrava dados de pedidos, o log de integração de clientes, dados de consultoria obtidos por APIs, relatórios do Power BI incorporados e a administração de usuários. Autenticação e gestão de usuários passavam pelo Keycloak e pela API dele.",
       "Outro fluxo era a importação de pedidos do Ploomes para o GVM, o sistema usado para gerenciar clientes e pedidos. A equipe de vendas digitava cada pedido. Meu líder construiu a API de integração. Eu fiz o front-end: a página de login, a tabela de pedidos e um modal de detalhes com o botão de importar. A equipe conferia o pedido e iniciava a importação, em vez de redigitar tudo.",
       "O GVM não deixava claro se um cadastro ou uma atualização de cliente tinha funcionado. Criei um log que mostrava a operação, se ela tinha dado certo e o motivo de uma falha.",
-      "Um problema diferente apareceu no servidor Hetzner que hospedava o LIS. O uso de recursos estava alto. Meu líder primeiro suspeitou de uma biblioteca JavaScript que eu usava. Pedi para investigar o servidor, os logs e os serviços em execução, com ferramentas de IA me ajudando a ler o que encontrava. Um serviço consumia mais de 90% do servidor. Era um minerador de criptomoedas não autorizado. Conduzi a remoção e pedi ao meu líder que trocasse as credenciais do servidor."
+      "Um problema diferente apareceu no servidor Hetzner que hospedava o LIS. O uso de recursos estava alto. Pedi para investigar o servidor, os logs e os serviços em execução, com ferramentas de IA me ajudando a ler o que encontrava. Um serviço consumia mais de 90% do servidor. Era um minerador de criptomoedas não autorizado. Conduzi a remoção e então meu líder trocou as credenciais do servidor e o tornou mais seguro."
     ],
     "skillsLabel": "Competências técnicas",
     "skills": [

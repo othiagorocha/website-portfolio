@@ -47,6 +47,7 @@
     "based": "Based in Brazil",
     "timezone": "UTC-3",
     "years": "4 years of professional experience",
+    "technologies": "Technologies",
     "viewWork": "View my work",
     "downloadResume": "Download resume"
   },
@@ -97,8 +98,8 @@
   },
   "projects": {
     "label": "Projects",
-    "title": "What I can show in public.",
-    "body": "The systems I built at Lavive were internal, so they stay in Experience. Here are the live CIA VAMU website and MeetAI.",
+    "title": "Projects I have worked on.",
+    "body": "At Lavive, LIS brought together orders, reports, and user administration. Here are the live CIA VAMU website and MeetAI.",
     "link": "Open the case study",
     "items": [
       {
@@ -201,14 +202,16 @@
   },
   "about": {
     "label": "About",
-    "title": "Full stack developer, four years at Lavive.",
+    "title": "Thiago Rocha",
+    "role": "Full Stack Developer",
+    "subtitle": "Four years of experience",
     "paragraphs": [
-      "I am a full stack developer with four years of experience at Lavive, in Ibitinga, São Paulo. I like understanding a business need and turning it into a feature people can actually use. I am looking for an international remote role where I can own features and keep learning from other engineers.",
+      "I am Brazilian, a full stack developer, and I spent four years at Lavive, in Ibitinga, São Paulo. I like understanding a business need and turning it into a feature people can actually use. I am looking for an international remote role where I can own features and keep learning from other engineers.",
       "Outside Lavive, I built the CIA VAMU website for a ministry of theater, travel, and outreach. The public site and the team admin are live, with an agenda, albums, prayer requests, and control over what gets published.",
       "One place that work came together was LIS, an internal dashboard. It brought order data, a customer integration log, consulting data retrieved through APIs, embedded Power BI reports, and user administration into one place. Authentication and user management went through Keycloak and its API.",
       "Another workflow was importing orders from Ploomes into GVM, the system used to manage customers and orders. Sales staff had been entering each order by hand. My leader built the integration API. I built the front end: the login page, the order table, and an order details modal with an import button. People could review an order and start the import, which cut down the repetitive typing.",
       "GVM did not show clearly whether a customer registration or update had worked. I added a log that showed the operation, whether it succeeded, and the reason for a failure.",
-      "A different kind of problem showed up on the Hetzner server that hosted LIS. Resource usage was high. My leader first suspected a JavaScript library I was using. I asked to look at the server, its logs, and the running services, with AI tools helping me read what I found. A service was using more than 90 percent of the server. It was an unauthorized cryptocurrency miner. I worked through removing it and asked my leader to change the server credentials."
+      "A different kind of problem showed up on the Hetzner server that hosted LIS. Resource usage was high. I asked to look at the server, its logs, and the running services, with AI tools helping me read what I found. A service was using more than 90 percent of the server. It was an unauthorized cryptocurrency miner. I worked through removing it, and then my leader changed the server credentials and made it more secure."
     ],
     "skillsLabel": "Technical skills",
     "skills": [

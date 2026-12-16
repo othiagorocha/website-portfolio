@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { HeroCopy } from "@/components/hero-copy";
 import { HeroEditor } from "@/components/hero-editor";
+import { Portrait } from "@/components/portrait";
 import { Reveal } from "@/components/reveal";
+import { TechIcons } from "@/components/tech-icons";
 import { Container, Eyebrow } from "@/components/section";
 import { Button } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/metadata";
@@ -52,6 +54,7 @@ export default async function HomePage({
   const projects = await getTranslations("projects");
   const experience = await getTranslations("experience");
   const about = await getTranslations("aboutPreview");
+  const aboutPage = await getTranslations("about");
   const contact = await getTranslations("contactCta");
   const roles = experience.raw("roles") as Role[];
 
@@ -59,43 +62,51 @@ export default async function HomePage({
     <>
       <section className="relative overflow-hidden">
         <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <Container className="relative grid items-center gap-16 py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:py-28">
-          <HeroCopy
-            available={hero("available")}
-            title={hero("title")}
-            role={hero("role")}
-            description={hero("description")}
-            meta={[hero("based"), hero("timezone"), hero("years")]}
-          >
-            <div>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button
-                  asChild
-                  className="h-10 bg-brand px-4 text-brand-foreground hover:bg-brand-hover"
-                >
-                  <Link href="/projects">{hero("viewWork")}</Link>
-                </Button>
-                <Button asChild variant="outline" className="h-10 px-4">
-                  <a href={resumePath(locale)} download>
-                    {hero("downloadResume")}
-                  </a>
-                </Button>
-              </div>
-              <ul className="mt-8 flex gap-5 text-sm">
-                {visibleSocials().map((item) => (
-                  <li key={item.id}>
-                    <a
-                      href={item.href}
-                      className="text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      {social(item.id)}
+        <Container className="relative py-20 lg:py-28">
+          <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.8fr)] lg:gap-16">
+            <HeroCopy
+              available={hero("available")}
+              title={hero("title")}
+              role={hero("role")}
+              description={hero("description")}
+              meta={[hero("based"), hero("timezone"), hero("years")]}
+            >
+              <div>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Button
+                    asChild
+                    className="h-10 bg-brand px-4 text-brand-foreground hover:bg-brand-hover"
+                  >
+                    <Link href="/projects">{hero("viewWork")}</Link>
+                  </Button>
+                  <Button asChild variant="outline" className="h-10 px-4">
+                    <a href={resumePath(locale)} download>
+                      {hero("downloadResume")}
                     </a>
-                  </li>
-                ))}
-              </ul>
+                  </Button>
+                </div>
+                <ul className="mt-8 flex gap-5 text-sm">
+                  {visibleSocials().map((item) => (
+                    <li key={item.id}>
+                      <a
+                        href={item.href}
+                        className="text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        {social(item.id)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <TechIcons label={hero("technologies")} />
+              </div>
+            </HeroCopy>
+            <div className="mx-auto w-full max-w-md lg:mr-0 lg:ml-auto">
+              <Portrait alt={aboutPage("portraitAlt")} variant="hero" />
+              <div className="relative z-10 mx-auto -mt-[34%] w-[82%]">
+                <HeroEditor />
+              </div>
             </div>
-          </HeroCopy>
-          <HeroEditor />
+          </div>
         </Container>
       </section>
 

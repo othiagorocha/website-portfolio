@@ -36,9 +36,11 @@ export default async function AboutPage({
         <div>
           <Reveal>
             <Eyebrow>{t("label")}</Eyebrow>
-            <h1 className="mt-4 max-w-3xl text-4xl leading-tight font-medium tracking-tight text-balance sm:text-5xl">
+            <h1 className="mt-4 max-w-3xl text-4xl leading-tight font-medium tracking-tight text-balance text-brand sm:text-5xl">
               {t("title")}
+              <span className="mt-2 block text-3xl font-medium sm:text-4xl">{t("role")}</span>
             </h1>
+            <p className="mt-3 text-xl text-muted-foreground">{t("subtitle")}</p>
           </Reveal>
           <div className="mt-10 max-w-3xl space-y-5 text-base leading-relaxed text-muted-foreground">
             {paragraphs.map((paragraph, index) => (

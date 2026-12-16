@@ -1,14 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { cn } from "cn";
 import { easeOut } from "@/lib/motion";
-
-const files = ["profile.ts", "meetai.ts"] as const;
-
-type FileName = (typeof files)[number];
 
 function Line({
   n,
@@ -18,11 +12,11 @@ function Line({
   children: React.ReactNode;
 }) {
   const reduce = useReducedMotion();
-  const className = "grid grid-cols-[1.75rem_1fr] gap-4";
+  const className = "grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 sm:gap-4";
   const content = (
     <>
       <span className="text-right text-muted-foreground/45 select-none">{n}</span>
-      <span className="whitespace-pre">{children}</span>
+      <span className="min-w-0 whitespace-pre-wrap">{children}</span>
     </>
   );
 
@@ -108,41 +102,13 @@ function ProfileFile() {
   );
 }
 
-function MeetaiFile() {
-  return (
-    <>
-      <Line n={1}>
-        <Key>const</Key> meetai = {"{"}
-      </Line>
-      <Line n={2}>
-        {"  "}kind: <Str>&quot;Personal project&quot;</Str>,
-      </Line>
-      <Line n={3}>
-        {"  "}billing: <Str>&quot;Polar sandbox&quot;</Str>,
-      </Line>
-      <Line n={4}>
-        {"  "}limits: {"{"} meetings: <Key>3</Key>, agents: <Key>1</Key> {"}"},
-      </Line>
-      <Line n={5}>
-        {"  "}voice: <Str>&quot;Stream Video + OpenAI Realtime&quot;</Str>,
-      </Line>
-      <Line n={6}>
-        {"  "}summary: <Str>&quot;Inngest + PostgreSQL&quot;</Str>,
-      </Line>
-      <Line n={7}>{"}"};</Line>
-    </>
-  );
-}
-
 export function HeroEditor() {
   const t = useTranslations("editor");
   const reduce = useReducedMotion();
-  const [active, setActive] = useState<FileName>("profile.ts");
-  const panel = active === "profile.ts" ? <ProfileFile /> : <MeetaiFile />;
 
   return (
     <motion.div
-      className="overflow-hidden rounded-xl border border-border bg-surface shadow-[0_24px_80px_-48px_rgba(0,0,0,0.8)]"
+      className="overflow-hidden rounded-xl border border-border bg-surface shadow-[0_24px_50px_-12px_rgba(0,0,0,0.65)]"
       initial={reduce ? false : { opacity: 0, x: 36, y: 16 }}
       animate={{ opacity: 1, x: 0, y: 0 }}
       transition={{ duration: 0.85, delay: 0.2, ease: easeOut }}
@@ -153,66 +119,27 @@ export function HeroEditor() {
           <span className="size-2 rounded-full bg-border" />
           <span className="size-2 rounded-full bg-border" />
         </div>
-        <div role="tablist" aria-label={t("tablist")} className="flex">
-          {files.map((file) => {
-            const selected = file === active;
-            return (
-              <button
-                key={file}
-                type="button"
-                role="tab"
-                id={`tab-${file}`}
-                aria-selected={selected}
-                aria-controls={`panel-${file}`}
-                className={cn(
-                  "relative border-b px-3 py-3 font-mono text-xs transition-colors",
-                  selected
-                    ? "text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground",
-                  selected && reduce && "border-brand",
-                  selected && !reduce && "border-transparent",
-                )}
-                onClick={() => setActive(file)}
-              >
-                {file}
-                {selected && !reduce ? (
-                  <motion.span
-                    layoutId="editor-tab"
-                    className="absolute inset-x-3 -bottom-px h-px bg-brand"
-                    transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                  />
-                ) : null}
-              </button>
-            );
-          })}
+        <div className="relative px-3 py-3 font-mono text-xs text-foreground">
+          profile.ts
+          <span className="absolute inset-x-3 -bottom-px h-px bg-brand" />
         </div>
       </div>
       <div className="overflow-x-auto px-4 py-5 font-mono text-[13px] leading-6 text-foreground">
         {reduce ? (
-          <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`}>
-            {panel}
-          </div>
+          <ProfileFile />
         ) : (
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              role="tabpanel"
-              id={`panel-${active}`}
-              aria-labelledby={`tab-${active}`}
-              initial="hidden"
-              animate="show"
-              exit="exit"
-              variants={{
-                hidden: {},
-                show: {
-                  transition: { staggerChildren: 0.035, delayChildren: 0.02 },
-                },
-                exit: { opacity: 0, transition: { duration: 0.12 } },
-              }}
-            >
-              {panel}
-            </motion.div>
-          </AnimatePresence>
+          <motion.div
+            initial="hidden"
+            animate="show"
+            variants={{
+              hidden: {},
+              show: {
+                transition: { staggerChildren: 0.035, delayChildren: 0.02 },
+              },
+            }}
+          >
+            <ProfileFile />
+          </motion.div>
         )}
       </div>
       <div className="flex items-center justify-between border-t border-border px-4 py-2 font-mono text-[11px] text-muted-foreground">

@@ -4,12 +4,22 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { easeOut } from "@/lib/motion";
 
-export function Portrait({ alt }: { alt: string }) {
+export function Portrait({
+  alt,
+  variant = "about",
+}: {
+  alt: string;
+  variant?: "about" | "hero";
+}) {
   const reduce = useReducedMotion();
+  const frame =
+    variant === "hero"
+      ? "aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-border"
+      : "mx-auto aspect-[4/5] w-full max-w-64 overflow-hidden rounded-xl border border-border lg:sticky lg:top-24 lg:mx-0";
 
   return (
     <motion.div
-      className="mx-auto aspect-[4/5] w-full max-w-64 overflow-hidden rounded-xl border border-border lg:sticky lg:top-24 lg:mx-0"
+      className={frame}
       initial={reduce ? false : { clipPath: "inset(14% 0% 0% 0%)" }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
       viewport={{ once: true, margin: "-10% 0px" }}
