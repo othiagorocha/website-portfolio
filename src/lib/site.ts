@@ -4,8 +4,9 @@ export const site = {
   name: "Thiago Rocha",
   email: "thiagosrocha98@gmail.com",
   links: {
-    github: "",
-    linkedin: "",
+    github: process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/othiagorocha",
+    linkedin:
+      process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/othiago-rocha/",
     meetai: "https://meetai-sigma-seven.vercel.app/",
     ciaVamu: "https://ciavamu.com.br/",
   },

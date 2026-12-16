@@ -90,6 +90,9 @@ export default async function HomePage({
                     <li key={item.id}>
                       <a
                         href={item.href}
+                        {...(item.href.startsWith("http")
+                          ? { target: "_blank", rel: "noreferrer" }
+                          : {})}
                         className="text-muted-foreground transition-colors hover:text-foreground"
                       >
                         {social(item.id)}

@@ -23,6 +23,9 @@ export async function SiteFooter() {
             <a
               key={item.id}
               href={item.href}
+              {...(item.href.startsWith("http")
+                ? { target: "_blank", rel: "noreferrer" }
+                : {})}
               className="transition-colors hover:text-foreground"
             >
               {social(item.id)}
