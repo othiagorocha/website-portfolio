@@ -63,9 +63,13 @@ refactor(hero): centraliza o card do editor na foto
 
 ## Branch
 
-O `/commit` grava na branch de trabalho, `dev`. Não commitar direto em `main`.
+A branch principal do repositório é `main`. Ela é a produção.
 
-Não fazer merge nem push. Publicar na Hostinger é outro comando: `/up-to-production`, que leva a branch de trabalho até `main`.
+A `dev` é o staging. O `/commit` grava nela. Não commitar direto em `main`.
+
+Uma branch com nome contextual, quando estiver pronta, entra na `dev`. A `dev` só entra na `main` pelo `/up-to-production`.
+
+Não fazer merge nem push neste comando.
 
 ## Implementação
 

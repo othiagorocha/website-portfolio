@@ -1,6 +1,8 @@
 # Subir para produção
 
-Publica o portfólio na Hostinger. A branch `main` é a de produção: a Hostinger faz o deploy quando ela é atualizada no remoto.
+Publica o portfólio na Hostinger. A branch principal do repositório é `main`, e é ela que a Hostinger publica quando o remoto é atualizado.
+
+A `dev` é o staging. Branches com nome contextual, quando prontas, entram na `dev`. Este comando leva a `dev` até a `main`.
 
 ## Uso
 
